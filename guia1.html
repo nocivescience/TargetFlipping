@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+
+</style>
+<body>
+    <div class="fuente">
+        <h1>Formulario</h1>
+        <label for="question">Pregunta</label>
+        <input type="text" id="question">
+        <button id="btn">Agregar</button>
+    </div>
+    <div class="contenedor"></div>
+    <script>
+        const contenedor = document.querySelector('.contenedor');
+        const btn = document.getElementById('btn');
+        const questionInput = document.getElementById('question');
+        let questions = [];
+        function recoleccion() {
+            const questionText = questionInput.value.trim();
+            if (questionText) {
+                questions.push(questionText);
+                questionInput.value = '';
+                renderQuestions();
+            }
+        }
+        function renderQuestions() {
+            contenedor.innerHTML = '';
+            questions.forEach((question, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.classList.add('question-item');
+                questionDiv.innerHTML = `
+                    <p>${question}</p>
+                    <button class="delete-btn" data-index="${index}">Eliminar</button>
+                `;
+                contenedor.appendChild(questionDiv);
+            });
+            attachDeleteEvents();
+        }
+        function attachDeleteEvents() {
+            const deleteButtons = document.querySelectorAll('.delete-btn');
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const index = e.target.getAttribute('data-index');
+                    questions.splice(index, 1);
+                    renderQuestions();
+                });
+            });
+        }
+        btn.addEventListener('click', recoleccion);
+        questionInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                recoleccion();
+            }
+        });
+    </script>
+</body>
+</html>

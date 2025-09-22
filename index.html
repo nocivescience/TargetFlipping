@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .contenedor {
+        margin-top: 20px;
+    }
+    .question-item {
+        margin-bottom: 10px;
+    }
+</style>
+<body>
+    <div class="fuente">
+        <h1>Formulario</h1>
+        <label for="question">Pregunta</label>
+        <input type="text" id="question">
+        <button id="btn">Agregar</button>
+        <div class="contenedor"></div>
+    </div>
+    <script>
+        const btn = document.getElementById('btn');
+        const questionInput = document.getElementById('question');
+        const contenedor = document.querySelector('.contenedor');
+        let questions = [];
+        function recoleccion() {
+            const questionText = questionInput.value.trim();
+            if (questionText) {
+                questions.push(questionText);
+                questionInput.value = '';
+                renderQuestions();
+            }
+        }
+        function renderQuestions(){
+            contenedor.innerHTML = '';
+            questions.forEach((question, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.classList.add('question-item');
+                questionElement.textContent = `${index + 1}. ${question}`;
+                contenedor.appendChild(questionElement);
+            });
+        };
+        btn.addEventListener('click', () => recoleccion());
+    </script>
+</body>
+</html>
